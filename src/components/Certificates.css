@@ -1,0 +1,92 @@
+.certificates {
+  padding: 100px 20px;
+  background: linear-gradient(180deg, var(--white) 0%, var(--lavender-light) 100%);
+}
+
+.cert-kicker {
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--lavender);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.cert-card {
+  background: white;
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: 0 4px 24px rgba(206, 147, 216, 0.12);
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid rgba(206, 147, 216, 0.2);
+}
+
+.cert-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(206, 147, 216, 0.2);
+}
+
+.cert-ribbon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(225deg, var(--lavender-mid) 0%, transparent 60%);
+  border-radius: 0 20px 0 0;
+}
+
+.cert-icon {
+  font-size: 2.4rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cert-body {
+  flex: 1;
+}
+
+.cert-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.cert-issuer {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+
+.cert-year {
+  display: inline-block;
+  background: var(--lavender-light);
+  color: var(--lavender);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 900px) {
+  .cert-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+}

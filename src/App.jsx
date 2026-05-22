@@ -1,0 +1,26 @@
+import './App.css'
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import About from './components/About'
+import Certificates from './components/Certificates'
+import Offer from './components/Offer'
+import Gallery from './components/Gallery'
+import Pricing from './components/Pricing'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
+
+export default function App() {
+  return (
+    <>
+      <Navbar />
+      <Hero />
+      <About />
+      <Certificates />
+      <Offer />
+      <Gallery />
+      <Pricing />
+      <Contact />
+      <Footer />
+    </>
+  )
+}
