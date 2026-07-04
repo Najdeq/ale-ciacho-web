@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './WhatsAppPopup.css'
 
-const WA_NUMBER = '48500000000'
+const WA_NUMBER = '48534888334'
 const WA_MESSAGE = 'Hej! Chciałabym/chciałbym zamówić tort 🎂'
 
 const WA_ICON = (
