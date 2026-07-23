@@ -57,6 +57,13 @@ export default function Contact() {
                 </div>
               </div>
               <div className="info-item">
+                <span className="info-icon">📞</span>
+                <div>
+                  <strong>Telefon / WhatsApp</strong>
+                  <a href="tel:+48534888334">+48 534 888 334</a>
+                </div>
+              </div>
+              <div className="info-item">
                 <span className="info-icon">📸</span>
                 <div>
                   <strong>Instagram</strong>

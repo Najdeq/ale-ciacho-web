@@ -8,6 +8,7 @@ import Gallery from './components/Gallery'
 import Pricing from './components/Pricing'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import Testimonials from './components/Testimonials'
 import WhatsAppPopup from './components/WhatsAppPopup'
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
       <Certificates />
       <Offer />
       <Gallery />
+      <Testimonials />
       <Pricing />
       <Contact />
       <Footer />

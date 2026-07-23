@@ -58,7 +58,7 @@ export default function Gallery() {
               whileHover={{ scale: 1.03 }}
             >
               {item.img
-                ? <img src={item.img} alt={item.label} className="gallery-photo" />
+                ? <img src={item.img} alt={`${item.label} – Ale Ciacho Poznań`} className="gallery-photo" loading="lazy" decoding="async" />
                 : null
               }
               <div className="gallery-overlay">
@@ -96,7 +96,7 @@ export default function Gallery() {
             >
               <button className="modal-close" onClick={() => setActive(null)}>✕</button>
               {active.img
-                ? <img src={active.img} alt={active.label} className="modal-photo" />
+                ? <img src={active.img} alt={`${active.label} – Ale Ciacho Poznań`} className="modal-photo" />
                 : <span className="modal-emoji">{active.emoji}</span>
               }
               <p>{active.label}</p>
