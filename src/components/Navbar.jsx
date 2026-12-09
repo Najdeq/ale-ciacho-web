@@ -5,6 +5,7 @@ import './Navbar.css'
 const links = [
   { label: 'O mnie', href: '#o-mnie' },
   { label: 'Oferta', href: '#oferta' },
+  { label: 'Zaprojektuj tort', href: '#konfigurator' },
   { label: 'Galeria', href: '#galeria' },
   { label: 'Cennik', href: '#cennik' },
   { label: 'Kontakt', href: '#kontakt' },

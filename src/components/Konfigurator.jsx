@@ -1,0 +1,296 @@
+import { useMemo, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { useInView } from '../hooks/useInView'
+import CakePreview from './CakePreview'
+import {
+  OKAZJE,
+  PIETRA,
+  PORCJE_MIN,
+  PORCJE_MAX,
+  SMAKI,
+  KOLORY,
+  DODATKI,
+  wycena,
+  pietraDla,
+} from '../data/konfigurator'
+import './Konfigurator.css'
+
+const plural = (n, one, few, many) => {
+  if (n === 1) return one
+  const d = n % 10
+  const t = n % 100
+  return d >= 2 && d <= 4 && (t < 12 || t > 14) ? few : many
+}
+
+export default function Konfigurator() {
+  const [ref, inView] = useInView()
+  const [okazja, setOkazja] = useState('urodziny')
+  const [porcje, setPorcje] = useState(20)
+  const [pietra, setPietra] = useState(2)
+  const [smak, setSmak] = useState('ferrero')
+  const [kolor, setKolor] = useState('roz')
+  const [dodatki, setDodatki] = useState(['kwiaty'])
+  const [napis, setNapis] = useState('')
+
+  const okazjaObj = OKAZJE.find(o => o.id === okazja)
+  const smakObj = SMAKI.find(s => s.id === smak)
+  const kolorObj = KOLORY.find(k => k.id === kolor)
+  const cena = useMemo(() => wycena({ porcje, pietra, smak, dodatki }), [porcje, pietra, smak, dodatki])
+  const napisNaTorcie = napis.trim() || okazjaObj.topper || 'Twój napis'
+
+  const zmienPorcje = value => {
+    const v = Number(value)
+    setPorcje(v)
+    const tier = PIETRA.find(p => p.n === pietra)
+    if (v > tier.max || v < tier.min) setPietra(pietraDla(v))
+  }
+
+  const zmienPietra = n => {
+    const tier = PIETRA.find(p => p.n === n)
+    setPietra(n)
+    setPorcje(p => Math.min(Math.max(p, tier.min), tier.max))
+  }
+
+  const toggle = id => setDodatki(d => (d.includes(id) ? d.filter(x => x !== id) : [...d, id]))
+
+  const wyslij = () => {
+    const extras = DODATKI.filter(d => dodatki.includes(d.id)).map(d => d.label.toLowerCase())
+    const lines = [
+      'Tort zaprojektowany w konfiguratorze na stronie:',
+      `• Okazja: ${okazjaObj.label}`,
+      `• Wielkość: ${porcje} porcji, ${pietra} ${plural(pietra, 'piętro', 'piętra', 'pięter')}`,
+      `• Smak: ${smakObj.label}`,
+      `• Kolor: ${kolorObj.label}`,
+      `• Dodatki: ${extras.length ? extras.join(', ') : 'bez dodatków'}`,
+      ...(dodatki.includes('napis') ? [`• Napis na topperze: ${napisNaTorcie}`] : []),
+      `• Wycena orientacyjna: ${cena.od}–${cena.do} zł`,
+      '',
+      'Dodatkowe życzenia / inspiracje: ',
+    ]
+    window.dispatchEvent(
+      new CustomEvent('ac:prefill-contact', {
+        detail: { occasion: okazjaObj.formValue, guests: String(porcje), message: lines.join('\n') },
+      }),
+    )
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'configurator_submit', {
+        occasion: okazjaObj.formValue,
+        portions: porcje,
+        tiers: pietra,
+        flavor: smakObj.label,
+        value: cena.od,
+        currency: 'PLN',
+      })
+    }
+    document.getElementById('kontakt')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  return (
+    <section id="konfigurator" className="konf">
+      <div className="container">
+        <motion.div
+          ref={ref}
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5 }}
+        >
+          <p className="konf-kicker">Konfigurator</p>
+          <h2 className="section-title">Zaprojektuj swój tort</h2>
+          <div className="divider" />
+          <p className="section-subtitle">
+            Wybierz okazję, wielkość, smak i dekoracje – zobacz, jak może wyglądać Twój tort i ile mniej więcej kosztuje
+          </p>
+        </motion.div>
+
+        <div className="konf-grid">
+          <div className="konf-preview">
+            <div className="konf-stage">
+              <span className="konf-sparkle s1">✦</span>
+              <span className="konf-sparkle s2">✧</span>
+              <span className="konf-sparkle s3">✦</span>
+              <CakePreview
+                pietra={pietra}
+                kolor={kolorObj}
+                smak={smakObj}
+                dodatki={dodatki}
+                napis={napisNaTorcie}
+                swieczki={okazja === 'urodziny' || okazja === 'dziecko'}
+              />
+              <span className="konf-flavor-tag">
+                <span className="konf-flavor-dot" style={{ background: `linear-gradient(${smakObj.sponge} 50%, ${smakObj.cream} 50%)` }} />
+                {smakObj.label}
+              </span>
+            </div>
+
+            <div className="konf-price">
+              <div>
+                <div className="konf-price-label">Wycena orientacyjna</div>
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.div
+                    key={`${cena.od}-${cena.do}`}
+                    className="konf-price-value"
+                    initial={{ opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -14 }}
+                    transition={{ duration: 0.25 }}
+                  >
+                    {cena.od}–{cena.do} zł
+                  </motion.div>
+                </AnimatePresence>
+                <div className="konf-price-meta">
+                  {porcje} porcji · {pietra} {plural(pietra, 'piętro', 'piętra', 'pięter')}
+                </div>
+              </div>
+              <button type="button" className="btn-primary konf-cta" onClick={wyslij}>
+                Zapytaj o ten tort ✦
+              </button>
+            </div>
+            <p className="konf-note">
+              To wstępna wycena. Dokładną cenę podam po rozmowie – zależy od projektu i dekoracji.
+            </p>
+          </div>
+
+          <div className="konf-controls">
+            <fieldset className="konf-group">
+              <legend>1. Okazja</legend>
+              <div className="konf-chips">
+                {OKAZJE.map(o => (
+                  <button
+                    type="button"
+                    key={o.id}
+                    className={`konf-chip${okazja === o.id ? ' is-on' : ''}`}
+                    aria-pressed={okazja === o.id}
+                    onClick={() => setOkazja(o.id)}
+                  >
+                    <span aria-hidden="true">{o.emoji}</span> {o.label}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset className="konf-group">
+              <legend>2. Wielkość</legend>
+              <div className="konf-range-row">
+                <label htmlFor="konf-porcje" className="konf-range-label">
+                  Liczba porcji
+                </label>
+                <span className="konf-range-value">{porcje}</span>
+              </div>
+              <input
+                id="konf-porcje"
+                type="range"
+                min={PORCJE_MIN}
+                max={PORCJE_MAX}
+                step="1"
+                value={porcje}
+                onChange={e => zmienPorcje(e.target.value)}
+                className="konf-range"
+                style={{ '--fill': `${((porcje - PORCJE_MIN) / (PORCJE_MAX - PORCJE_MIN)) * 100}%` }}
+              />
+              <div className="konf-tiers" role="group" aria-label="Liczba pięter">
+                {PIETRA.map(p => (
+                  <button
+                    type="button"
+                    key={p.n}
+                    className={`konf-tier${pietra === p.n ? ' is-on' : ''}`}
+                    aria-pressed={pietra === p.n}
+                    onClick={() => zmienPietra(p.n)}
+                  >
+                    <span className="konf-tier-icon" aria-hidden="true">
+                      {Array.from({ length: p.n }, (_, i) => (
+                        <i key={i} style={{ width: `${100 - i * 18}%` }} />
+                      ))}
+                    </span>
+                    <span className="konf-tier-label">{p.label}</span>
+                    <span className="konf-tier-sub">
+                      {p.min}–{p.max} porcji
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset className="konf-group">
+              <legend>3. Smak</legend>
+              <div className="konf-chips">
+                {SMAKI.map(s => (
+                  <button
+                    type="button"
+                    key={s.id}
+                    className={`konf-chip${smak === s.id ? ' is-on' : ''}`}
+                    aria-pressed={smak === s.id}
+                    onClick={() => setSmak(s.id)}
+                  >
+                    <span
+                      className="konf-flavor-dot"
+                      aria-hidden="true"
+                      style={{ background: `linear-gradient(${s.sponge} 50%, ${s.cream} 50%)` }}
+                    />
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset className="konf-group">
+              <legend>4. Kolor przewodni</legend>
+              <div className="konf-swatches">
+                {KOLORY.map(k => (
+                  <button
+                    type="button"
+                    key={k.id}
+                    className={`konf-swatch${kolor === k.id ? ' is-on' : ''}`}
+                    aria-pressed={kolor === k.id}
+                    aria-label={k.label}
+                    title={k.label}
+                    onClick={() => setKolor(k.id)}
+                    style={{ background: `linear-gradient(135deg, ${k.hex}, ${k.shade})` }}
+                  />
+                ))}
+                <span className="konf-swatch-name">{kolorObj.label}</span>
+              </div>
+            </fieldset>
+
+            <fieldset className="konf-group">
+              <legend>5. Dekoracje</legend>
+              <div className="konf-chips">
+                {DODATKI.map(d => (
+                  <button
+                    type="button"
+                    key={d.id}
+                    className={`konf-chip konf-chip--extra${dodatki.includes(d.id) ? ' is-on' : ''}`}
+                    aria-pressed={dodatki.includes(d.id)}
+                    onClick={() => toggle(d.id)}
+                  >
+                    <span aria-hidden="true">{d.emoji}</span> {d.label}
+                    <small>+{d.price} zł</small>
+                  </button>
+                ))}
+              </div>
+              <AnimatePresence initial={false}>
+                {dodatki.includes('napis') && (
+                  <motion.div
+                    className="konf-napis"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                  >
+                    <label htmlFor="konf-napis">Napis na topperze</label>
+                    <input
+                      id="konf-napis"
+                      type="text"
+                      maxLength={20}
+                      placeholder={okazjaObj.topper || 'np. Ania 18'}
+                      value={napis}
+                      onChange={e => setNapis(e.target.value)}
+                    />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

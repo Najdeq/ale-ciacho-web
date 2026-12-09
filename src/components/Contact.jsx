@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
 import './Contact.css'
@@ -11,6 +11,24 @@ export default function Contact() {
   const [sent, setSent] = useState(false)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState(false)
+  const [prefilled, setPrefilled] = useState(false)
+
+  // Projekt z konfiguratora tortu (Konfigurator.jsx) wpada od razu do formularza.
+  useEffect(() => {
+    let timer
+    const onPrefill = e => {
+      const { occasion, guests, message } = e.detail || {}
+      setForm(f => ({ ...f, occasion: occasion || f.occasion, guests: guests || f.guests, message: message || f.message }))
+      setSent(false)
+      setPrefilled(true)
+      timer = setTimeout(() => document.getElementById('name')?.focus({ preventScroll: true }), 800)
+    }
+    window.addEventListener('ac:prefill-contact', onPrefill)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('ac:prefill-contact', onPrefill)
+    }
+  }, [])
 
   const handleChange = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }))
 
@@ -30,6 +48,7 @@ export default function Contact() {
         window.gtag('event', 'generate_lead', { form_name: 'contact', occasion: form.occasion })
       }
       setSent(true)
+      setPrefilled(false)
       setForm({ name: '', email: '', phone: '', date: '', guests: '', occasion: '', source: '', message: '' })
     } catch {
       setError(true)
@@ -124,6 +143,11 @@ export default function Contact() {
                 <p className="hp-field" aria-hidden="true">
                   <label>Nie wypełniaj tego pola: <input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
                 </p>
+                {prefilled && (
+                  <p className="form-prefilled" role="status">
+                    🎂 Twój projekt z konfiguratora jest już w opisie zamówienia. Uzupełnij tylko dane kontaktowe i datę.
+                  </p>
+                )}
                 <div className="form-row">
                   <div className="form-group">
                     <label htmlFor="name">Imię i nazwisko *</label>

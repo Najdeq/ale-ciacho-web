@@ -7,6 +7,7 @@ import About from './components/About'
 import Offer from './components/Offer'
 import Gallery from './components/Gallery'
 import Pricing from './components/Pricing'
+import Konfigurator from './components/Konfigurator'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Testimonials from './components/Testimonials'
@@ -20,6 +21,7 @@ export default function App() {
       <Hero />
       <About />
       <Offer />
+      <Konfigurator />
       <Gallery />
       <Testimonials />
       <Pricing />
