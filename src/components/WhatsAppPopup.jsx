@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import logoCupcake from '../assets/logo-cupcake.png'
 import './WhatsAppPopup.css'
 
 const WA_NUMBER = '48534888334'
@@ -18,7 +19,7 @@ export default function WhatsAppPopup() {
       {open && (
         <div className="wa-popup">
           <div className="wa-popup-header">
-            <div className="wa-avatar">🎂</div>
+            <div className="wa-avatar"><img src={logoCupcake} alt="" width="22" height="27" /></div>
             <div className="wa-header-text">
               <div className="wa-name">Ale Ciacho</div>
               <div className="wa-status">Zwykle odpisuję w ciągu godziny</div>

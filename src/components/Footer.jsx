@@ -1,3 +1,4 @@
+import logoCupcakeWhite from '../assets/logo-cupcake-white.png'
 import './Footer.css'
 
 export default function Footer() {
@@ -7,8 +8,11 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer-inner">
         <div className="footer-brand">
-          <span className="footer-logo">🎂 Ale Ciacho</span>
-          <p>Torty artystyczne i słodkości na zamówienie z Poznania.</p>
+          <span className="footer-logo">
+            <img src={logoCupcakeWhite} alt="" width="30" height="37" />
+            Ale Ciacho
+          </span>
+          <p>Pracownia cukiernicza · torty, ciasta i słodkości na zamówienie z Poznania.</p>
         </div>
 
         <nav className="footer-nav">

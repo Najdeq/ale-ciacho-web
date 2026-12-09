@@ -32,7 +32,17 @@
 }
 
 .logo-icon {
-  font-size: 1.6rem;
+  height: 40px;
+  width: auto;
+}
+
+.logo-text {
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #820a37;
 }
 
 .navbar-links {

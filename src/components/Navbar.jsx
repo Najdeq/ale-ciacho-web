@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import logoCupcake from '../assets/logo-cupcake.png'
 import './Navbar.css'
 
 const links = [
@@ -23,7 +24,7 @@ export default function Navbar() {
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="navbar-inner container">
         <a href="#hero" className="navbar-logo">
-          <span className="logo-icon">🎂</span>
+          <img src={logoCupcake} alt="" className="logo-icon" width="36" height="44" />
           <span className="logo-text">Ale Ciacho</span>
         </a>
 
