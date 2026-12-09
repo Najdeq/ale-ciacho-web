@@ -23,17 +23,27 @@ export const PIETRA = [
 export const PORCJE_MIN = 6
 export const PORCJE_MAX = 120
 
-// sponge = kolor biszkoptu, cream = kolor kremu w przekroju
+// Tort ma zawsze DWA smaki na piętro (np. krem Kinder Bueno + krem pistacjowy).
+// Przy kilku piętrach każde piętro może mieć własną parę.
+// cream = kolor kremu w przekroju, dots = kropki owoców/kawałków w kremie,
+// cocoa = smak czekoladowy (biszkopt w przekroju robi się kakaowy), extra = dopłata zł/porcję.
+export const SMAKI_NA_PIETRO = 2
 export const SMAKI = [
-  { id: 'ferrero', label: 'Ferrero Rocher z maliną', sponge: '#6b4430', cream: '#e8c79a', fruit: '#d6455d', extra: 0 },
-  { id: 'kinder', label: 'Kinder Bueno', sponge: '#f1dcb2', cream: '#8a5a3c', extra: 0 },
-  { id: 'pistacja', label: 'Pistacja z maliną', sponge: '#f3e3bd', cream: '#a9c47f', fruit: '#d6455d', extra: 1 },
-  { id: 'nutella', label: 'Nutella', sponge: '#5b3a29', cream: '#9a6a4b', extra: 0 },
-  { id: 'wisnia', label: 'Czekolada z wiśnią', sponge: '#4a2c22', cream: '#f2e6da', fruit: '#8e1f35', extra: 0 },
-  { id: 'truskawka', label: 'Wanilia z truskawkami', sponge: '#f6e6bd', cream: '#fff5e8', fruit: '#e85a6f', extra: 0 },
-  { id: 'karmel', label: 'Słony karmel', sponge: '#f1dcb2', cream: '#c98b45', extra: 0 },
-  { id: 'marakuja', label: 'Biała czekolada z marakują', sponge: '#f6e6bd', cream: '#fff3d6', fruit: '#f2b233', extra: 1 },
+  { id: 'ferrero', label: 'Ferrero Rocher', cream: '#c9a26b', dots: '#7a4a2a', cocoa: true, extra: 0 },
+  { id: 'kinder', label: 'Kinder Bueno', cream: '#e9cfa6', dots: '#7a4a2a', extra: 0 },
+  { id: 'pistacja', label: 'Pistacja', cream: '#b5cc87', extra: 1 },
+  { id: 'nutella', label: 'Nutella', cream: '#8a5a3c', cocoa: true, extra: 0 },
+  { id: 'czekolada', label: 'Czekolada', cream: '#6b4430', cocoa: true, extra: 0 },
+  { id: 'wanilia', label: 'Wanilia', cream: '#fff2d6', extra: 0 },
+  { id: 'malina', label: 'Malina', cream: '#f3b6c3', dots: '#d6455d', extra: 0 },
+  { id: 'truskawka', label: 'Truskawka', cream: '#f8c9cf', dots: '#e85a6f', extra: 0 },
+  { id: 'wisnia', label: 'Wiśnia', cream: '#e6a3ad', dots: '#8e1f35', extra: 0 },
+  { id: 'karmel', label: 'Słony karmel', cream: '#d29a55', extra: 0 },
+  { id: 'biala', label: 'Biała czekolada', cream: '#fbf3e2', extra: 0 },
+  { id: 'marakuja', label: 'Marakuja', cream: '#f7d77a', dots: '#e0a21c', extra: 1 },
 ]
+export const SPONGE_JASNY = '#f3dfb4'
+export const SPONGE_KAKAO = '#6b4430'
 
 export const KOLORY = [
   { id: 'bialy', label: 'Kremowa biel', hex: '#fbf4ea', shade: '#eadfcd' },
@@ -54,16 +64,18 @@ export const DODATKI = [
 ]
 
 // Wycena orientacyjna:
-// porcje × cena za porcję (+ dopłata za smak premium) + dopłata za piętra + dodatki,
+// porcje × cena za porcję (+ dopłata za smak premium, np. pistacja) + dopłata za piętra + dodatki,
 // nie mniej niż PRICE_MIN. Pokazujemy przedział od–do (do = +PRICE_SPREAD).
 export const PRICE_PER_PORTION = 9
 export const PRICE_PER_TIER = { 1: 0, 2: 60, 3: 150, 4: 260 }
 export const PRICE_MIN = 150
 export const PRICE_SPREAD = 0.2
 
-export function wycena({ porcje, pietra, smak, dodatki }) {
-  const flavor = SMAKI.find(s => s.id === smak)
-  const perPortion = PRICE_PER_PORTION + (flavor?.extra || 0)
+// smaki: lista id wszystkich wybranych smaków (ze wszystkich pięter);
+// dopłata za smak premium liczona raz, wg najdroższego wybranego smaku.
+export function wycena({ porcje, pietra, smaki, dodatki }) {
+  const extra = Math.max(0, ...SMAKI.filter(s => smaki.includes(s.id)).map(s => s.extra))
+  const perPortion = PRICE_PER_PORTION + extra
   const extras = DODATKI.filter(d => dodatki.includes(d.id)).reduce((sum, d) => sum + d.price, 0)
   const base = Math.max(PRICE_MIN, porcje * perPortion + (PRICE_PER_TIER[pietra] || 0)) + extras
   const round = v => Math.round(v / 10) * 10

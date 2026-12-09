@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
+import { SPONGE_JASNY, SPONGE_KAKAO } from '../data/konfigurator'
 
 // Rysunek tortu do konfiguratora (SVG). Wszystko liczone z parametrów,
 // zmiany są animowane: piętra spadają z góry, dodatki pojawiają się i znikają,
@@ -62,6 +63,34 @@ function Strawberry({ cx, cy }) {
   )
 }
 
+// Przekrój piętra: biszkopt / krem A / biszkopt / krem B / biszkopt
+function Slice({ t, para, shade }) {
+  const [a, b = a] = para
+  const cutW = t.w * 0.24
+  const cutX = t.x + t.w - cutW
+  const layer = (TIER_H - 8) / 5
+  const sponge = a.cocoa || b.cocoa ? SPONGE_KAKAO : SPONGE_JASNY
+  const fills = [sponge, a.cream, sponge, b.cream, sponge]
+  return (
+    <g className="cake-slice">
+      <rect x={cutX} y={t.y + 4} width={cutW} height={TIER_H - 4} fill={shade} />
+      {fills.map((fill, k) => (
+        <rect key={k} x={cutX + 3} y={t.y + 6 + k * layer} width={cutW - 6} height={layer} fill={fill} className="cake-fill" />
+      ))}
+      {[
+        [1, a],
+        [3, b],
+      ].map(([k, f]) =>
+        f.dots
+          ? [0.22, 0.5, 0.78].map(x => (
+              <circle key={`${k}-${x}`} cx={cutX + cutW * x} cy={t.y + 6 + k * layer + layer / 2} r="2.6" fill={f.dots} />
+            ))
+          : null,
+      )}
+    </g>
+  )
+}
+
 const fade = {
   initial: { opacity: 0, scale: 0.6 },
   animate: { opacity: 1, scale: 1 },
@@ -69,15 +98,12 @@ const fade = {
   transition: SPRING,
 }
 
-export default function CakePreview({ pietra, kolor, smak, dodatki, napis, swieczki }) {
+export default function CakePreview({ pietra, kolor, pary, dodatki, napis, swieczki }) {
   const tiers = tierGeometry(pietra)
   const top = tiers[tiers.length - 1]
   const has = id => dodatki.includes(id)
   const dripColor = kolor.id === 'czekolada' ? '#fbf4ea' : '#5b3a29'
   const bottom = tiers[0]
-  const cutW = bottom.w * 0.24
-  const cutX = bottom.x + bottom.w - cutW
-  const layer = (TIER_H - 8) / 5
 
   // „Kamera”: ile miejsca zajmuje tort z dekoracjami i jak bardzo można go przybliżyć.
   const above =
@@ -93,7 +119,7 @@ export default function CakePreview({ pietra, kolor, smak, dodatki, napis, swiec
       viewBox={`0 -40 ${W} 480`}
       className="cake-svg"
       role="img"
-      aria-label={`Podgląd tortu: ${pietra} ${pietra === 1 ? 'piętro' : 'piętra'}, kolor ${kolor.label}, smak ${smak.label}`}
+      aria-label={`Podgląd tortu: ${pietra} ${pietra === 1 ? 'piętro' : 'piętra'}, kolor ${kolor.label}, smaki: ${pary.map(p => p.map(f => f.label).join(' i ')).join('; ')}`}
     >
       <defs>
         <linearGradient id="cake-side" x1="0" x2="1">
@@ -146,38 +172,11 @@ export default function CakePreview({ pietra, kolor, smak, dodatki, napis, swiec
                   ))}
                 </>
               )}
+              <Slice t={t} para={pary[i] || pary[0]} shade={kolor.shade} />
               {has('drip') && <path d={dripPath(t)} fill={dripColor} />}
             </motion.g>
           ))}
         </AnimatePresence>
-
-        {/* przekrój dolnego piętra – pokazuje smak */}
-        <g className="cake-slice">
-          <rect x={cutX} y={bottom.y + 4} width={cutW} height={TIER_H - 4} fill={kolor.shade} />
-          {[0, 1, 2, 3, 4].map(k => (
-            <rect
-              key={k}
-              x={cutX + 3}
-              y={bottom.y + 6 + k * layer}
-              width={cutW - 6}
-              height={layer}
-              fill={k % 2 === 0 ? smak.sponge : smak.cream}
-              className="cake-fill"
-            />
-          ))}
-          {smak.fruit &&
-            [1, 3].map(k =>
-              [0.25, 0.55, 0.82].map(f => (
-                <circle
-                  key={`${k}-${f}`}
-                  cx={cutX + cutW * f}
-                  cy={bottom.y + 6 + k * layer + layer / 2}
-                  r="2.6"
-                  fill={smak.fruit}
-                />
-              )),
-            )}
-        </g>
 
         {/* dodatki */}
         <AnimatePresence>
