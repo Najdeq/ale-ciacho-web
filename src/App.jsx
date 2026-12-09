@@ -8,6 +8,8 @@ import Offer from './components/Offer'
 import Gallery from './components/Gallery'
 import Pricing from './components/Pricing'
 import Konfigurator from './components/Konfigurator'
+import JakZamowic from './components/JakZamowic'
+import SmakiPasek from './components/SmakiPasek'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Testimonials from './components/Testimonials'
@@ -20,11 +22,13 @@ export default function App() {
       <Navbar />
       <Hero />
       <About />
+      <SmakiPasek />
       <Offer />
       <Konfigurator />
       <Gallery />
       <Testimonials />
       <Pricing />
+      <JakZamowic />
       <Contact />
       <Footer />
       <WhatsAppPopup />

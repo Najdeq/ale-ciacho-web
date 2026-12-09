@@ -1,10 +1,19 @@
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
 import omnieFoto from '../assets/gallery/omnie1.jpeg'
 import './About.css'
 
 export default function About() {
   const [ref, inView] = useInView()
+  const imgRef = useRef(null)
+  const reduce = useReducedMotion()
+
+  // Paralaksa: zdjęcie przesuwa się wolniej niż strona, plakietka w przeciwną stronę.
+  const { scrollYProgress } = useScroll({ target: imgRef, offset: ['start end', 'end start'] })
+  const imgY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-36, 36])
+  const badgeY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [50, -50])
+  const badgeRotate = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-12, 12])
 
   return (
     <section id="o-mnie" className="about">
@@ -16,16 +25,19 @@ export default function About() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <div className="about-image-wrap">
-            <img
-              src={omnieFoto}
-              alt="Ale Ciacho"
-              className="about-image"
-            />
-            <div className="about-badge">
+          <div className="about-image-wrap" ref={imgRef}>
+            <div className="about-image-frame">
+              <motion.img
+                src={omnieFoto}
+                alt="Ale Ciacho"
+                className="about-image"
+                style={{ y: imgY, scale: reduce ? 1 : 1.12 }}
+              />
+            </div>
+            <motion.div className="about-badge" style={{ y: badgeY, rotate: badgeRotate }}>
               <span className="badge-num">100%</span>
               <span className="badge-label">z pasji</span>
-            </div>
+            </motion.div>
           </div>
 
           <div className="about-text">

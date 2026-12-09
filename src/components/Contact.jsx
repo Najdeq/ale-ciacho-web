@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
+import { confetti } from '../utils/confetti'
 import './Contact.css'
 
 export default function Contact() {
@@ -49,6 +50,7 @@ export default function Contact() {
       }
       setSent(true)
       setPrefilled(false)
+      confetti()
       setForm({ name: '', email: '', phone: '', date: '', guests: '', occasion: '', source: '', message: '' })
     } catch {
       setError(true)

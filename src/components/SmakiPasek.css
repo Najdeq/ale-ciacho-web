@@ -1,0 +1,72 @@
+.pasek {
+  position: relative;
+  overflow: clip;
+  padding: 26px 0;
+  background: var(--white);
+}
+
+.pasek-wstega {
+  transform: rotate(-2deg);
+  margin: 0 -20px;
+  background: linear-gradient(90deg, var(--pink), var(--lavender), var(--pink));
+  box-shadow: 0 10px 30px rgba(206, 147, 216, 0.3);
+  overflow: hidden;
+}
+
+.pasek-tor {
+  display: flex;
+  width: max-content;
+  animation: pasek-przewijanie 38s linear infinite;
+}
+
+.pasek:hover .pasek-tor {
+  animation-play-state: paused;
+}
+
+.pasek-grupa {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.pasek-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0 14px 28px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(61, 43, 31, 0.15);
+}
+
+.pasek-kropka {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  flex-shrink: 0;
+}
+
+.pasek-gwiazdka {
+  margin-left: 16px;
+  font-style: normal;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+@keyframes pasek-przewijanie {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 680px) {
+  .pasek { padding: 18px 0; }
+  .pasek-item { font-size: 1.05rem; padding: 11px 0 11px 20px; }
+  .pasek-tor { animation-duration: 30s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pasek-tor { animation: none; }
+}
