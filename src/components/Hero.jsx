@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion'
 import heroImg from '../assets/gallery/tortweselny1.jpeg'
 import { reviewsLabel } from '../config'
+import { useGoogleReviews } from '../hooks/useGoogleReviews'
 import './Hero.css'
 
 export default function Hero() {
+  const google = useGoogleReviews()
   return (
     <section id="hero" className="hero">
       <div className="hero-bg">
@@ -61,7 +63,7 @@ export default function Hero() {
           />
           <div className="hero-image-badge">
             <span className="badge-stars">★★★★★</span>
-            <span className="badge-text">{reviewsLabel()}</span>
+            <span className="badge-text">{google ? reviewsLabel(google.rating, google.count) : reviewsLabel()}</span>
           </div>
         </div>
       </div>
