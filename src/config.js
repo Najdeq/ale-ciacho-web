@@ -10,7 +10,7 @@ export const GOOGLE_PROFILE_URL = 'https://maps.google.com/?cid=4928068233167006
 // Dopóki jest pusty, przycisk prowadzi do wizytówki.
 export const GOOGLE_REVIEW_WRITE_URL = ''
 
-export const PHONE_DISPLAY = '534 888 334'
-export const PHONE_HREF = 'tel:+48534888334'
+export const PHONE_DISPLAY = '455 589 982'
+export const PHONE_HREF = 'tel:+48455589982'
 
 export const reviewsLabel = () => `${GOOGLE_RATING} · ${GOOGLE_REVIEWS_COUNT} opinii Google`
