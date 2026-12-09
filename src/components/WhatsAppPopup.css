@@ -137,3 +137,23 @@
   transition: background 0.2s;
 }
 .wa-cta:hover { background: #1ebe5d; }
+
+/* Przycisk „Zadzwoń” – tylko na telefonach */
+.call-fab {
+  display: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f06292, #ce93d8);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(240, 98, 146, 0.35);
+  margin-right: 4px;
+}
+
+@media (max-width: 768px) {
+  .call-fab {
+    display: flex;
+  }
+}

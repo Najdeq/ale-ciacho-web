@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import heroImg from '../assets/gallery/tortweselny1.jpeg'
+import { reviewsLabel } from '../config'
 import './Hero.css'
 
 export default function Hero() {
@@ -14,34 +15,18 @@ export default function Hero() {
 
       <div className="hero-inner container">
         <div className="hero-content">
-          <motion.p
-            className="hero-tagline"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-          >
-            ✦ Poznań ✦ Na zamówienie
-          </motion.p>
+          {/* Nagłówek i opis bez animacji wejścia – widoczne od razu (szybsze LCP, lepsze SEO) */}
+          <p className="hero-tagline">✦ Słodkie chwile tworzone z pasją ✦</p>
 
-          <motion.h1
-            className="hero-title"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35 }}
-          >
-            Słodkie chwile<br />
-            <em>tworzone z pasją</em>
-          </motion.h1>
+          <h1 className="hero-title">
+            Torty na zamówienie<br />
+            <em>w Poznaniu</em>
+          </h1>
 
-          <motion.p
-            className="hero-desc"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-          >
-            Torty artystyczne, słodkie stoły i wypieki na każdą okazję.
-            Każde zamówienie to wyjątkowe dzieło, stworzone specjalnie dla Ciebie.
-          </motion.p>
+          <p className="hero-desc">
+            Torty weselne, urodzinowe, komunijne i dla dzieci, słodkie stoły i babeczki.
+            Każde zamówienie projektuję od podstaw, specjalnie dla Ciebie.
+          </p>
 
           <motion.div
             className="hero-badges"
@@ -65,23 +50,20 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        <motion.div
-          className="hero-image-wrap"
-          initial={{ opacity: 0, scale: 0.92, x: 40 }}
-          animate={{ opacity: 1, scale: 1, x: 0 }}
-          transition={{ delay: 0.3, duration: 0.7, ease: 'easeOut' }}
-        >
+        <div className="hero-image-wrap">
           <img
             src={heroImg}
             alt="Tort weselny na zamówienie Poznań – Ale Ciacho"
             className="hero-image"
-            fetchpriority="high"
+            fetchPriority="high"
+            width="1232"
+            height="1600"
           />
           <div className="hero-image-badge">
             <span className="badge-stars">★★★★★</span>
-            <span className="badge-text">5.0 · 13 opinii Google</span>
+            <span className="badge-text">{reviewsLabel()}</span>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       <div className="hero-scroll">

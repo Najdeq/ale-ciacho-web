@@ -1,24 +1,21 @@
 import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
+import { GOOGLE_PROFILE_URL, GOOGLE_REVIEW_WRITE_URL, GOOGLE_RATING, GOOGLE_REVIEWS_COUNT } from '../config'
 import './Testimonials.css'
 
+// Prawdziwe opinie z wizytówki Google (cytaty dosłowne, skrócone wielokropkiem).
+// Dodając kolejne, kopiuj treść 1:1 z Google i podpisuj imieniem + inicjałem.
 const reviews = [
   {
-    name: 'Karolina W.',
-    occasion: 'Tort weselny',
-    text: 'Tort był absolutnie piękny i jeszcze lepiej smakował! Magda od początku do końca była bardzo pomocna, cierpliwie odpowiadała na wszystkie pytania. Goście byli zachwyceni. Serdecznie polecam!',
+    name: 'Emilia B.',
+    occasion: 'Tort bento',
+    text: 'Zamówiłam tort bento na 4 porcje, smak Ferrero Rocher z maliną - przepyszny, wszystko ładnie i porządnie zapakowane, a dekoracja dokładnie taka jaką chciałam. Polecam bardzo!',
     stars: 5,
   },
   {
-    name: 'Anna K.',
-    occasion: 'Tort urodzinowy',
-    text: 'Zamawiałam tort urodzinowy dla córeczki — wymarzone jednorożce wyszły idealnie! Tort był dokładnie taki jak na zdjęciach inspiracyjnych, a smak przeszedł wszelkie oczekiwania. Na pewno wrócę!',
-    stars: 5,
-  },
-  {
-    name: 'Marta i Piotr',
-    occasion: 'Tort weselny + słodki stół',
-    text: 'Zamówiliśmy tort weselny i słodki stół. Wszystko dostarczone na czas, zapakowane perfekcyjnie. Tort był wielkim hitem wieczoru — wszyscy pytali gdzie zamawialiśmy. Dziękujemy Magdo!',
+    name: 'Dominika N.',
+    occasion: 'Tort urodzinowy + cake popsy',
+    text: 'Zamówiłam tort urodzinowy dla męża na urodziny w stylu lat ’80 i lepiej nie mogłam trafić! Tort był pięknie udekorowany mimo moich wymagań do kuli dyskotekowej. Wnętrze tortu było przepyszne! (…) Zamówiłam również cake popsy o smaku nutelli i tu również się nie zawiodłam!',
     stars: 5,
   },
 ]
@@ -40,7 +37,7 @@ export default function Testimonials() {
           <div className="divider" />
           <div className="testimonials-rating">
             <span className="rating-stars">★★★★★</span>
-            <span className="rating-text">5.0 na podstawie 13 opinii Google</span>
+            <span className="rating-text">{GOOGLE_RATING} na podstawie {GOOGLE_REVIEWS_COUNT} opinii Google</span>
           </div>
         </motion.div>
 
@@ -73,12 +70,20 @@ export default function Testimonials() {
           transition={{ duration: 0.5, delay: 0.5 }}
         >
           <a
-            href="https://g.page/r/LINK_DO_OPINII_GOOGLE/review"
+            href={GOOGLE_PROFILE_URL}
             target="_blank"
             rel="noreferrer"
             className="btn-outline"
           >
-            ★ Napisz opinię na Google
+            Zobacz wszystkie opinie w Google
+          </a>
+          <a
+            href={GOOGLE_REVIEW_WRITE_URL || GOOGLE_PROFILE_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-outline"
+          >
+            ★ Napisz opinię
           </a>
         </motion.div>
       </div>

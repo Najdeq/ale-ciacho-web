@@ -6,21 +6,36 @@ import './Contact.css'
 export default function Contact() {
   const [ref, inView] = useInView()
   const [form, setForm] = useState({
-    name: '', email: '', phone: '', date: '', occasion: '', message: ''
+    name: '', email: '', phone: '', date: '', guests: '', occasion: '', source: '', message: ''
   })
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState(false)
 
   const handleChange = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }))
 
   const handleSubmit = async e => {
     e.preventDefault()
-    const data = new FormData(e.target)
-    await fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(data).toString(),
-    })
-    setSent(true)
+    setSending(true)
+    setError(false)
+    try {
+      const data = new FormData(e.target)
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString(),
+      })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'generate_lead', { form_name: 'contact', occasion: form.occasion })
+      }
+      setSent(true)
+      setForm({ name: '', email: '', phone: '', date: '', guests: '', occasion: '', source: '', message: '' })
+    } catch {
+      setError(true)
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -104,8 +119,11 @@ export default function Contact() {
                 </button>
               </div>
             ) : (
-              <form className="contact-form" onSubmit={handleSubmit} name="contact" method="POST" data-netlify="true">
+              <form className="contact-form" onSubmit={handleSubmit} name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
                 <input type="hidden" name="form-name" value="contact" />
+                <p className="hp-field" aria-hidden="true">
+                  <label>Nie wypełniaj tego pola: <input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
+                </p>
                 <div className="form-row">
                   <div className="form-group">
                     <label htmlFor="name">Imię i nazwisko *</label>
@@ -143,6 +161,7 @@ export default function Contact() {
                   </div>
                 </div>
 
+                <div className="form-row">
                 <div className="form-group">
                   <label htmlFor="occasion">Okazja *</label>
                   <select id="occasion" name="occasion" required value={form.occasion} onChange={handleChange}>
@@ -155,6 +174,15 @@ export default function Contact() {
                     <option>Inne</option>
                   </select>
                 </div>
+                <div className="form-group">
+                  <label htmlFor="guests">Liczba porcji / gości</label>
+                  <input
+                    id="guests" name="guests" type="text" inputMode="numeric"
+                    placeholder="np. 20"
+                    value={form.guests} onChange={handleChange}
+                  />
+                </div>
+                </div>
 
                 <div className="form-group">
                   <label htmlFor="message">Opis zamówienia *</label>
@@ -165,9 +193,34 @@ export default function Contact() {
                   />
                 </div>
 
-                <button type="submit" className="btn-primary form-submit">
-                  Wyślij zapytanie ✦
+                <div className="form-group">
+                  <label htmlFor="source">Skąd o mnie wiesz?</label>
+                  <select id="source" name="source" value={form.source} onChange={handleChange}>
+                    <option value="">Wybierz (opcjonalnie)</option>
+                    <option>Google</option>
+                    <option>Mapy Google</option>
+                    <option>Instagram</option>
+                    <option>Facebook</option>
+                    <option>Polecenie znajomych</option>
+                    <option>Inne</option>
+                  </select>
+                </div>
+
+                {error && (
+                  <p className="form-error" role="alert">
+                    Nie udało się wysłać wiadomości. Zadzwoń lub napisz na WhatsApp:{' '}
+                    <a href="tel:+48534888334">534 888 334</a>
+                  </p>
+                )}
+
+                <button type="submit" className="btn-primary form-submit" disabled={sending}>
+                  {sending ? 'Wysyłanie…' : 'Wyślij zapytanie ✦'}
                 </button>
+
+                <p className="form-privacy">
+                  Wysyłając formularz, przekazujesz dane, abym mogła przygotować wycenę i odpowiedzieć na
+                  zapytanie. Szczegóły: <a href="/polityka-prywatnosci.html">polityka prywatności</a>.
+                </p>
               </form>
             )}
           </motion.div>

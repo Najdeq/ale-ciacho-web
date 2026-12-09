@@ -35,6 +35,17 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <p>© {year} Ale Ciacho · Poznań · Wszelkie prawa zastrzeżone</p>
+        <p className="footer-legal">
+          <a href="/polityka-prywatnosci.html">Polityka prywatności</a>
+          {' · '}
+          <button
+            type="button"
+            className="footer-cookie-btn"
+            onClick={() => window.dispatchEvent(new Event('ac:open-cookie-settings'))}
+          >
+            Ustawienia cookies
+          </button>
+        </p>
       </div>
     </footer>
   )

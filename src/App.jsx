@@ -2,7 +2,8 @@ import './App.css'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
-import Certificates from './components/Certificates'
+// Sekcja „Kursy & dyplomy” wyłączona do czasu uzupełnienia prawdziwych danych w Certificates.jsx
+// import Certificates from './components/Certificates'
 import Offer from './components/Offer'
 import Gallery from './components/Gallery'
 import Pricing from './components/Pricing'
@@ -10,6 +11,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Testimonials from './components/Testimonials'
 import WhatsAppPopup from './components/WhatsAppPopup'
+import CookieConsent from './components/CookieConsent'
 
 export default function App() {
   return (
@@ -17,7 +19,6 @@ export default function App() {
       <Navbar />
       <Hero />
       <About />
-      <Certificates />
       <Offer />
       <Gallery />
       <Testimonials />
@@ -25,6 +26,7 @@ export default function App() {
       <Contact />
       <Footer />
       <WhatsAppPopup />
+      <CookieConsent />
     </>
   )
 }

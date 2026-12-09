@@ -21,13 +21,13 @@ export default function WhatsAppPopup() {
             <div className="wa-avatar">🎂</div>
             <div className="wa-header-text">
               <div className="wa-name">Ale Ciacho</div>
-              <div className="wa-status">Zwykle odpisujemy w ciągu godziny</div>
+              <div className="wa-status">Zwykle odpisuję w ciągu godziny</div>
             </div>
             <button className="wa-close" onClick={() => setOpen(false)} aria-label="Zamknij">✕</button>
           </div>
           <div className="wa-body">
             <div className="wa-bubble">
-              Cześć! 👋 Napisz do nas — chętnie pomożemy wybrać tort na Twoją okazję i przygotujemy wycenę.
+              Cześć! 👋 Tu Magda. Napisz, na jaką okazję i ile porcji – pomogę wybrać tort i przygotuję wycenę.
             </div>
           </div>
           <a
@@ -40,6 +40,13 @@ export default function WhatsAppPopup() {
             Napisz na WhatsApp
           </a>
         </div>
+      )}
+      {!open && (
+        <a className="call-fab" href="tel:+48534888334" aria-label="Zadzwoń: 534 888 334">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.36 11.36 0 003.56.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.01l-2.2 2.21z" />
+          </svg>
+        </a>
       )}
       <button
         className={`wa-fab${open ? ' active' : ''}`}

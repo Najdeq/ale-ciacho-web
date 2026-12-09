@@ -1,0 +1,56 @@
+.cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #3e2723;
+}
+
+.cookie-banner p {
+  margin: 0 0 12px;
+}
+
+.cookie-banner a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.cookie-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.cookie-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cookie-btn--primary {
+  background: linear-gradient(135deg, #f06292, #ce93d8);
+  color: #fff;
+}
+
+.cookie-btn--ghost {
+  background: #f5eef0;
+  color: #3e2723;
+}
+
+@media (max-width: 600px) {
+  .cookie-banner {
+    bottom: 96px; /* nad przyciskami WhatsApp / telefon */
+  }
+}
