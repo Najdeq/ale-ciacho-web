@@ -74,7 +74,7 @@ export default function Contact() {
               <div className="info-item">
                 <span className="info-icon">📞</span>
                 <div>
-                  <strong>Telefon / WhatsApp</strong>
+                  <strong>Telefon</strong>
                   <a href="tel:+48455589982">+48 455 589 982</a>
                 </div>
               </div>
@@ -208,7 +208,7 @@ export default function Contact() {
 
                 {error && (
                   <p className="form-error" role="alert">
-                    Nie udało się wysłać wiadomości. Zadzwoń lub napisz na WhatsApp:{' '}
+                    Nie udało się wysłać wiadomości. Zadzwoń:{' '}
                     <a href="tel:+48455589982">455 589 982</a>
                   </p>
                 )}

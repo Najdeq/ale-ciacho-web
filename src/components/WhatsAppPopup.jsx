@@ -2,7 +2,7 @@ import { useState } from 'react'
 import logoCupcake from '../assets/logo-cupcake.png'
 import './WhatsAppPopup.css'
 
-const WA_NUMBER = '48455589982'
+const WA_NUMBER = '48534888334'
 const WA_MESSAGE = 'Hej! Chciałabym/chciałbym zamówić tort 🎂'
 
 const WA_ICON = (
