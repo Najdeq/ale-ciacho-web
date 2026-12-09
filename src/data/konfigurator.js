@@ -4,13 +4,63 @@
 // UWAGA: ceny poniżej to PROPOZYCJA wyliczona z cennika na stronie
 // (od 150 zł / od 280 zł / od 500 zł). Do potwierdzenia przez Magdę.
 
+// dekoracje = co można wybrać przy danej okazji (kolejność = kolejność przycisków),
+// domyslne = co jest zaznaczone od razu po wybraniu okazji.
 export const OKAZJE = [
-  { id: 'urodziny', label: 'Urodziny', emoji: '🎈', formValue: 'Urodziny', topper: 'Sto lat!' },
-  { id: 'dziecko', label: 'Dla dziecka', emoji: '🧸', formValue: 'Urodziny', topper: 'Hurra!' },
-  { id: 'wesele', label: 'Ślub / Wesele', emoji: '💍', formValue: 'Ślub / Wesele', topper: 'Mr & Mrs' },
-  { id: 'komunia', label: 'Komunia', emoji: '🕊️', formValue: 'Pierwsza Komunia', topper: 'I Komunia' },
-  { id: 'chrzciny', label: 'Chrzciny', emoji: '👶', formValue: 'Chrzciny', topper: 'Chrzest' },
-  { id: 'inne', label: 'Inna okazja', emoji: '✨', formValue: 'Inne', topper: '' },
+  {
+    id: 'urodziny',
+    label: 'Urodziny',
+    emoji: '🎈',
+    formValue: 'Urodziny',
+    topper: 'Sto lat!',
+    dekoracje: ['swieczki', 'cyfra', 'balony', 'posypka', 'drip', 'owoce', 'zloto', 'napis'],
+    domyslne: ['swieczki', 'posypka'],
+  },
+  {
+    id: 'dziecko',
+    label: 'Dla dziecka',
+    emoji: '🧸',
+    formValue: 'Urodziny',
+    topper: 'Hurra!',
+    dekoracje: ['figurka', 'tecza', 'balony', 'posypka', 'swieczki', 'cyfra', 'napis'],
+    domyslne: ['figurka', 'posypka'],
+  },
+  {
+    id: 'wesele',
+    label: 'Ślub / Wesele',
+    emoji: '💍',
+    formValue: 'Ślub / Wesele',
+    topper: 'A & M',
+    dekoracje: ['kwiaty', 'perly', 'falbanki', 'zloto', 'pampas', 'napis'],
+    domyslne: ['kwiaty', 'perly'],
+  },
+  {
+    id: 'komunia',
+    label: 'Komunia',
+    emoji: '🕊️',
+    formValue: 'Pierwsza Komunia',
+    topper: 'I Komunia',
+    dekoracje: ['krzyzyk', 'golabek', 'perly', 'kwiatyBiale', 'zloto', 'napis'],
+    domyslne: ['krzyzyk', 'perly'],
+  },
+  {
+    id: 'chrzciny',
+    label: 'Chrzciny',
+    emoji: '👶',
+    formValue: 'Chrzciny',
+    topper: 'Chrzest',
+    dekoracje: ['aniolek', 'chmurki', 'golabek', 'perly', 'kwiatyBiale', 'napis'],
+    domyslne: ['aniolek', 'chmurki'],
+  },
+  {
+    id: 'inne',
+    label: 'Inna okazja',
+    emoji: '✨',
+    formValue: 'Inne',
+    topper: '',
+    dekoracje: ['kwiaty', 'drip', 'zloto', 'owoce', 'posypka', 'napis'],
+    domyslne: ['kwiaty'],
+  },
 ]
 
 // Ile porcji mieści dany wariant pięter (min–max).
@@ -54,13 +104,37 @@ export const KOLORY = [
   { id: 'czekolada', label: 'Czekolada', hex: '#8a5a44', shade: '#6d4433' },
 ]
 
+// Wszystkie dekoracje. Które są widoczne, zależy od okazji (OKAZJE[].dekoracje).
 export const DODATKI = [
+  { id: 'swieczki', label: 'Świeczki', emoji: '🕯️', price: 0 },
+  { id: 'cyfra', label: 'Cyfra z wiekiem', emoji: '🔢', price: 30 },
+  { id: 'balony', label: 'Baloniki', emoji: '🎈', price: 30 },
+  { id: 'posypka', label: 'Kolorowa posypka', emoji: '🎉', price: 15 },
+  { id: 'figurka', label: 'Figurka cukrowa', emoji: '🦄', price: 80 },
+  { id: 'tecza', label: 'Tęcza', emoji: '🌈', price: 40 },
   { id: 'kwiaty', label: 'Kwiaty', emoji: '🌸', price: 40 },
+  { id: 'kwiatyBiale', label: 'Białe kwiaty', emoji: '🤍', price: 40 },
+  { id: 'perly', label: 'Perełki', emoji: '🦪', price: 30 },
+  { id: 'falbanki', label: 'Falbanki z kremu', emoji: '〰️', price: 40 },
+  { id: 'pampas', label: 'Suszone trawy', emoji: '🌾', price: 35 },
+  { id: 'krzyzyk', label: 'Złoty krzyżyk', emoji: '✝️', price: 30 },
+  { id: 'golabek', label: 'Gołąbek', emoji: '🕊️', price: 30 },
+  { id: 'aniolek', label: 'Aniołek', emoji: '👼', price: 60 },
+  { id: 'chmurki', label: 'Chmurki', emoji: '☁️', price: 30 },
   { id: 'drip', label: 'Polewa drip', emoji: '🍫', price: 30 },
   { id: 'zloto', label: 'Złote akcenty', emoji: '✨', price: 40 },
   { id: 'owoce', label: 'Świeże owoce', emoji: '🍓', price: 35 },
   { id: 'napis', label: 'Topper z napisem', emoji: '🏷️', price: 30 },
-  { id: 'figurka', label: 'Figurka cukrowa', emoji: '🦄', price: 80 },
+]
+
+// Figurki do wyboru przy dekoracji „Figurka cukrowa”
+export const FIGURKI = [
+  { id: 'jednorozec', label: 'Jednorożec', emoji: '🦄' },
+  { id: 'mis', label: 'Miś', emoji: '🧸' },
+  { id: 'dinozaur', label: 'Dinozaur', emoji: '🦖' },
+  { id: 'auto', label: 'Autko', emoji: '🚗' },
+  { id: 'korona', label: 'Korona', emoji: '👑' },
+  { id: 'piesek', label: 'Piesek', emoji: '🐶' },
 ]
 
 // Wycena orientacyjna:

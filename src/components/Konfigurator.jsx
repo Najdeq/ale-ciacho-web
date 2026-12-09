@@ -11,6 +11,7 @@ import {
   SMAKI_NA_PIETRO,
   KOLORY,
   DODATKI,
+  FIGURKI,
   wycena,
   pietraDla,
 } from '../data/konfigurator'
@@ -51,8 +52,10 @@ export default function Konfigurator() {
   const [rozne, setRozne] = useState(false)
   const [zakladka, setZakladka] = useState(0)
   const [kolor, setKolor] = useState('roz')
-  const [dodatki, setDodatki] = useState(['kwiaty'])
+  const [dodatki, setDodatki] = useState(OKAZJE[0].domyslne)
   const [napis, setNapis] = useState('')
+  const [cyfra, setCyfra] = useState('')
+  const [figurka, setFigurka] = useState('jednorozec')
 
   const okazjaObj = OKAZJE.find(o => o.id === okazja)
   const kolorObj = KOLORY.find(k => k.id === kolor)
@@ -70,6 +73,16 @@ export default function Konfigurator() {
   const opisSmakow = paryPieter.map(p => p.map(id => smakById(id).label).join(' + '))
   const cena = wycena({ porcje, pietra, smaki: wybrane, dodatki })
   const napisNaTorcie = napis.trim() || okazjaObj.topper || 'Twój napis'
+  const cyfraNaTorcie = cyfra.trim() || (okazja === 'dziecko' ? '5' : '18')
+  const figurkaObj = FIGURKI.find(f => f.id === figurka)
+  const dostepneDodatki = okazjaObj.dekoracje.map(id => DODATKI.find(d => d.id === id))
+
+  // Każda okazja ma własny zestaw dekoracji – po zmianie okazji tort „przebiera się”.
+  const wybierzOkazje = id => {
+    const o = OKAZJE.find(x => x.id === id)
+    setOkazja(id)
+    setDodatki(o.domyslne)
+  }
 
   const zmienPorcje = value => {
     const v = Number(value)
@@ -105,7 +118,13 @@ export default function Konfigurator() {
   const toggle = id => setDodatki(d => (d.includes(id) ? d.filter(x => x !== id) : [...d, id]))
 
   const wyslij = () => {
-    const extras = DODATKI.filter(d => dodatki.includes(d.id)).map(d => d.label.toLowerCase())
+    const extras = dostepneDodatki
+      .filter(d => dodatki.includes(d.id))
+      .map(d => {
+        if (d.id === 'figurka') return `figurka cukrowa (${figurkaObj.label.toLowerCase()})`
+        if (d.id === 'cyfra') return `cyfra „${cyfraNaTorcie}”`
+        return d.label.toLowerCase()
+      })
     const lines = [
       'Tort zaprojektowany w konfiguratorze na stronie:',
       `• Okazja: ${okazjaObj.label}`,
@@ -114,7 +133,7 @@ export default function Konfigurator() {
         ? opisSmakow.map((s, i) => `• Smaki – ${nazwaPietra(i, pietra).toLowerCase()} piętro: ${s}`)
         : [`• Smaki: ${opisSmakow[0]}`]),
       `• Kolor: ${kolorObj.label}`,
-      `• Dodatki: ${extras.length ? extras.join(', ') : 'bez dodatków'}`,
+      `• Dekoracje: ${extras.length ? extras.join(', ') : 'bez dekoracji'}`,
       ...(dodatki.includes('napis') ? [`• Napis na topperze: ${napisNaTorcie}`] : []),
       `• Wycena orientacyjna: ${cena.od}–${cena.do} zł`,
       '',
@@ -167,7 +186,8 @@ export default function Konfigurator() {
                 pary={paryObj}
                 dodatki={dodatki}
                 napis={napisNaTorcie}
-                swieczki={okazja === 'urodziny' || okazja === 'dziecko'}
+                cyfra={cyfraNaTorcie}
+                figurka={figurkaObj.emoji}
               />
               <span className="konf-flavor-tag">
                 <span className="konf-flavor-dot" style={kropka(...paryObj[0])} />
@@ -219,7 +239,7 @@ export default function Konfigurator() {
                     key={o.id}
                     className={`konf-chip${okazja === o.id ? ' is-on' : ''}`}
                     aria-pressed={okazja === o.id}
-                    onClick={() => setOkazja(o.id)}
+                    onClick={() => wybierzOkazje(o.id)}
                   >
                     <span aria-hidden="true">{o.emoji}</span> {o.label}
                   </button>
@@ -348,29 +368,89 @@ export default function Konfigurator() {
 
             <fieldset className="konf-group">
               <legend>5. Dekoracje</legend>
-              <div className="konf-chips">
-                {DODATKI.map(d => (
-                  <button
-                    type="button"
-                    key={d.id}
-                    className={`konf-chip konf-chip--extra${dodatki.includes(d.id) ? ' is-on' : ''}`}
-                    aria-pressed={dodatki.includes(d.id)}
-                    onClick={() => toggle(d.id)}
-                  >
-                    <span aria-hidden="true">{d.emoji}</span> {d.label}
-                    <small>+{d.price} zł</small>
-                  </button>
-                ))}
-              </div>
+              <p className="konf-hint">Propozycje dopasowane do okazji: {okazjaObj.label.toLowerCase()}.</p>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={okazja}
+                  className="konf-chips"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  {dostepneDodatki.map(d => (
+                    <button
+                      type="button"
+                      key={d.id}
+                      className={`konf-chip konf-chip--extra${dodatki.includes(d.id) ? ' is-on' : ''}`}
+                      aria-pressed={dodatki.includes(d.id)}
+                      onClick={() => toggle(d.id)}
+                    >
+                      <span aria-hidden="true">{d.id === 'figurka' ? figurkaObj.emoji : d.emoji}</span> {d.label}
+                      <small>{d.price ? `+${d.price} zł` : 'gratis'}</small>
+                    </button>
+                  ))}
+                </motion.div>
+              </AnimatePresence>
+
               <AnimatePresence initial={false}>
-                {dodatki.includes('napis') && (
+                {dodatki.includes('figurka') && dostepneDodatki.some(d => d.id === 'figurka') && (
                   <motion.div
+                    key="figurka"
                     className="konf-napis"
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}
                   >
-                    <label htmlFor="konf-napis">Napis na topperze</label>
+                    <span className="konf-sub-label">Jaka figurka?</span>
+                    <div className="konf-figurki">
+                      {FIGURKI.map(f => (
+                        <button
+                          type="button"
+                          key={f.id}
+                          className={`konf-figurka${figurka === f.id ? ' is-on' : ''}`}
+                          aria-pressed={figurka === f.id}
+                          aria-label={f.label}
+                          title={f.label}
+                          onClick={() => setFigurka(f.id)}
+                        >
+                          {f.emoji}
+                        </button>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+                {dodatki.includes('cyfra') && dostepneDodatki.some(d => d.id === 'cyfra') && (
+                  <motion.div
+                    key="cyfra"
+                    className="konf-napis"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                  >
+                    <label htmlFor="konf-cyfra">Która to rocznica?</label>
+                    <input
+                      id="konf-cyfra"
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={3}
+                      placeholder={cyfraNaTorcie}
+                      value={cyfra}
+                      onChange={e => setCyfra(e.target.value.replace(/\D/g, ''))}
+                    />
+                  </motion.div>
+                )}
+                {dodatki.includes('napis') && (
+                  <motion.div
+                    key="napis"
+                    className="konf-napis"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                  >
+                    <label htmlFor="konf-napis">
+                      {okazja === 'wesele' ? 'Inicjały lub imiona na topperze' : 'Napis na topperze'}
+                    </label>
                     <input
                       id="konf-napis"
                       type="text"
