@@ -6,7 +6,7 @@
 const CID = '4928068233167006849'
 const SEARCH_QUERY = 'Ale Ciacho Poznań torty'
 
-let cachedPlaceId = process.env.GOOGLE_PLACE_ID || null
+let cachedPlaceId = process.env.GOOGLE_PLACE_ID || 'ChIJEyDlLF0nCAMRgWzOsvIDZEQ'
 
 const json = (body, status, cacheSeconds) =>
   new Response(JSON.stringify(body), {
